@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Расходы{% endblock %}{% block body %}
+<div class="head"><h1>Расходы</h1><a class="btn" href="{{ url_for('expense_form') }}">+ Добавить расход</a></div>
+<form class="filters" method="get">
+  <select name="m"><option value="">Все месяцы</option>{% for x in months %}<option value="{{ x }}" {{ 'selected' if f.m == x }}>{{ x|month }}</option>{% endfor %}</select>
+  <select name="cat"><option value="">Все категории</option>{% for c in cats %}<option value="{{ c.КодКатегории }}" {{ 'selected' if f.cat == c.КодКатегории|string }}>{{ c.Название }}</option>{% endfor %}</select>
+  <select name="acc"><option value="">Все счета</option>{% for a in accs %}<option value="{{ a.КодСчёта }}" {{ 'selected' if f.acc == a.КодСчёта|string }}>{{ a.Название }}</option>{% endfor %}</select>
+  <input name="q" value="{{ f.q }}" placeholder="Поиск по описанию">
+  <button class="btn">Найти</button> <a href="{{ url_for('expenses') }}">сбросить</a>
+  <a href="{{ url_for('expenses_csv', m=f.m, cat=f.cat, acc=f.acc, q=f.q) }}">скачать в Excel (CSV)</a>
+</form>
+<p class="muted">Записей: {{ rows|length }}, на сумму <b>{{ total|money }}</b></p>
+<div class="scroll"><table><tr><th>Дата</th><th>Описание</th><th>Категория</th><th>Счёт</th><th class="r">Сумма</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.Дата|date }}</td><td>{{ r.Описание or '—' }}</td><td>{{ r.Категория }}</td><td>{{ r.Счёт }}</td><td class="r">{{ r.Сумма|money }}</td>
+<td><a href="{{ url_for('expense_form', eid=r.КодРасхода) }}">изменить</a>
+<form class="inline" method="post" action="{{ url_for('expense_delete', eid=r.КодРасхода) }}" onsubmit="return confirm('Удалить расход?')"><button class="link">удалить</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Расходов не найдено</td></tr>{% endfor %}</table></div>{% endblock %}

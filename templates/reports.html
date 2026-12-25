@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Отчёты{% endblock %}{% block body %}
+<h1>Отчёты</h1>
+<div class="two"><section><h2>По месяцам</h2>
+<table><tr><th>Месяц</th><th class="r">Доходы</th><th class="r">Расходы</th><th class="r">Разница</th></tr>
+{% for r in by_month %}<tr><td>{{ r.m|month }}</td><td class="r">{{ r.Доходы|money }}</td><td class="r">{{ r.Расходы|money }}</td><td class="r {{ 'over-text' if r.Доходы < r.Расходы }}">{{ (r.Доходы - r.Расходы)|money }}</td></tr>{% endfor %}</table>
+<h2>Пять самых больших расходов</h2>
+<table><tr><th>Дата</th><th>Описание</th><th>Категория</th><th class="r">Сумма</th></tr>
+{% for r in top %}<tr><td>{{ r.Дата|date }}</td><td>{{ r.Описание or '—' }}</td><td>{{ r.Категория }}</td><td class="r">{{ r.Сумма|money }}</td></tr>{% endfor %}</table></section>
+<section><h2>По категориям за всё время</h2>
+<table><tr><th>Категория</th><th class="r">Записей</th><th class="r">Средний чек</th><th class="r">Всего</th><th class="r">Доля</th></tr>
+{% for r in by_cat %}<tr><td>{{ r.Название }}</td><td class="r">{{ r.Записей }}</td><td class="r">{{ r.Средний|money }}</td><td class="r">{{ r.Всего|money }}</td><td class="r">{{ (r.Всего * 100 / all_spent)|round(1) }}%</td></tr>{% endfor %}</table></section></div>{% endblock %}

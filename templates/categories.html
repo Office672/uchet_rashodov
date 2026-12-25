@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Категории{% endblock %}{% block body %}
+<h1>Категории расходов</h1>
+<table><tr><th>Название</th><th class="r">Записей</th><th class="r">Всего потрачено</th><th></th></tr>
+{% for r in rows %}<tr><td><form method="post" class="inline"><input type="hidden" name="id" value="{{ r.КодКатегории }}"><input name="name" value="{{ r.Название }}"> <button class="btn">Переименовать</button></form></td>
+<td class="r">{{ r.Записей }}</td><td class="r">{{ r.Всего|money if r.Всего else '—' }}</td>
+<td><form class="inline" method="post" action="{{ url_for('category_delete', cid=r.КодКатегории) }}" onsubmit="return confirm('Удалить категорию?')"><button class="link">удалить</button></form></td></tr>{% endfor %}</table>
+<h2>Добавить категорию</h2>
+<form method="post" class="row"><input name="name" placeholder="Название" required><button class="btn">Добавить</button></form>{% endblock %}

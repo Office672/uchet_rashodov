@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ 'Изменение расхода' if eid else 'Новый расход' }}</h1>
+<form method="post" class="form">
+<div class="grid2"><label>Дата*<input type="date" name="date" value="{{ e.get('Дата') or '' }}" required></label>
+<label>Сумма, ₽*<input name="amount" value="{{ e.get('Сумма') or '' }}" required></label></div>
+<label>Описание<input name="descr" value="{{ e.get('Описание') or '' }}" placeholder="Например: продукты в магазине"></label>
+<div class="grid2"><label>Категория*<select name="cat">{% for c in cats %}<option value="{{ c.КодКатегории }}" {{ 'selected' if e.get('КодКатегории')|string == c.КодКатегории|string }}>{{ c.Название }}</option>{% endfor %}</select></label>
+<label>Счёт*<select name="acc">{% for a in accs %}<option value="{{ a.КодСчёта }}" {{ 'selected' if e.get('КодСчёта')|string == a.КодСчёта|string }}>{{ a.Название }}</option>{% endfor %}</select></label></div>
+<button class="btn">Сохранить</button> <a href="{{ url_for('expenses') }}">Отмена</a></form>{% endblock %}

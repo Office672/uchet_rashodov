@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Счета{% endblock %}{% block body %}
+<h1>Счета</h1><p class="muted">Баланс = начальный остаток + доходы − расходы. Всего денег: <b>{{ total|money }}</b></p>
+<div class="scroll"><table><tr><th>Название</th><th>Тип</th><th class="r">Нач. остаток</th><th class="r">Доходы</th><th class="r">Расходы</th><th class="r">Баланс</th><th></th></tr>
+{% for r in rows %}<tr>
+<td><input form="f{{ r.КодСчёта }}" name="name" value="{{ r.Название }}"></td>
+<td><select form="f{{ r.КодСчёта }}" name="type">{% for t in ['Наличные','Банковская карта','Накопительный'] %}<option {{ 'selected' if r.Тип == t }}>{{ t }}</option>{% endfor %}</select></td>
+<td class="r"><input form="f{{ r.КодСчёта }}" name="start" value="{{ r.НачальныйОстаток|int }}" style="width:90px"></td>
+<td class="r">{{ r.Доходы|money }}</td><td class="r">{{ r.Расходы|money }}</td><td class="r"><b>{{ r.Баланс|money }}</b></td>
+<td><button form="f{{ r.КодСчёта }}" class="btn">Сохранить</button>
+<button form="d{{ r.КодСчёта }}" class="link">удалить</button></td></tr>{% endfor %}</table></div>
+{% for r in rows %}
+<form id="f{{ r.КодСчёта }}" method="post"><input type="hidden" name="id" value="{{ r.КодСчёта }}"></form>
+<form id="d{{ r.КодСчёта }}" method="post" action="{{ url_for('account_delete', sid=r.КодСчёта) }}" onsubmit="return confirm('Удалить счёт?')"></form>
+{% endfor %}
+<h2>Добавить счёт</h2>
+<form method="post" class="row"><input name="name" placeholder="Название" required>
+<select name="type">{% for t in ['Наличные','Банковская карта','Накопительный'] %}<option>{{ t }}</option>{% endfor %}</select>
+<input name="start" value="0" style="width:100px"><button class="btn">Добавить</button></form>{% endblock %}

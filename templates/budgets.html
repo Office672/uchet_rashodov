@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Бюджет{% endblock %}{% block body %}
+<div class="head"><h1>Бюджет: {{ m|month }}</h1>
+<form method="get"><select name="m" onchange="this.form.submit()">{% for x in months %}<option value="{{ x }}" {{ 'selected' if x == m }}>{{ x|month }}</option>{% endfor %}</select></form></div>
+<p class="muted">Лимит — сколько можно потратить в категории за месяц. Красным отмечено превышение.</p>
+<table><tr><th>Категория</th><th class="r">Лимит</th><th class="r">Потрачено</th><th style="width:25%">Выполнение</th><th class="r">%</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.Название }}</td><td class="r">{{ r.Лимит|money }}</td><td class="r {{ 'over-text' if r.Процент > 100 }}">{{ r.Потрачено|money }}</td>
+<td><div class="meter"><i class="{{ 'over' if r.Процент > 100 else ('warn' if r.Процент >= 80 else '') }}" style="width:{{ [r.Процент, 100]|min }}%"></i></div></td>
+<td class="r">{{ r.Процент }}%</td>
+<td><form class="inline" method="post" action="{{ url_for('budget_delete', bid=r.КодБюджета) }}"><button class="link">удалить</button></form></td></tr>
+{% else %}<tr><td colspan="6" class="muted">На этот месяц лимитов нет</td></tr>{% endfor %}</table>
+<h2>Задать лимит</h2>
+<form method="post" class="row"><input type="hidden" name="m" value="{{ m }}">
+<select name="cat">{% for c in cats %}<option value="{{ c.КодКатегории }}">{{ c.Название }}</option>{% endfor %}</select>
+<input name="limit" placeholder="Лимит, ₽" style="width:110px" required><button class="btn">Сохранить лимит</button></form>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<div class="head"><h1>Обзор: {{ m|month }}</h1>
+<form method="get"><select name="m" onchange="this.form.submit()">{% for x in months %}<option value="{{ x }}" {{ 'selected' if x == m }}>{{ x|month }}</option>{% endfor %}</select></form></div>
+<div class="cards">
+  <div class="card"><b class="income">{{ income|money }}</b><span>доходы</span></div>
+  <div class="card"><b class="expense">{{ spent|money }}</b><span>расходы</span></div>
+  <div class="card"><b>{{ (income - spent)|money }}</b><span>разница за месяц</span></div>
+</div>
+<p><a class="btn" href="{{ url_for('expense_form') }}">+ Добавить расход</a> <a class="btn" href="{{ url_for('income_form') }}">+ Добавить доход</a></p>
+{% if over %}<div class="flash err"><b>Превышен лимит:</b> {% for o in over %}{{ o.Название }} ({{ o.Потрачено|money }} из {{ o.Лимит|money }}){{ ', ' if not loop.last }}{% endfor %}</div>{% endif %}
+<div class="two"><section><h2>Расходы по категориям</h2>
+<table>{% for c in by_cat %}<tr><td>{{ c.Название }}</td><td style="width:35%"><div class="meter"><i style="width:{{ (c.s * 100 / biggest)|round|int }}%"></i></div></td><td class="r">{{ c.s|money }}</td></tr>
+{% else %}<tr><td class="muted">В этом месяце расходов нет</td></tr>{% endfor %}</table></section>
+<section><h2>Последние расходы</h2>
+<table><tr><th>Дата</th><th>Описание</th><th>Категория</th><th class="r">Сумма</th></tr>
+{% for r in last %}<tr><td>{{ r.Дата|date }}</td><td><a href="{{ url_for('expense_form', eid=r.КодРасхода) }}">{{ r.Описание or '—' }}</a></td><td>{{ r.Категория }}</td><td class="r">{{ r.Сумма|money }}</td></tr>{% endfor %}</table></section></div>{% endblock %}

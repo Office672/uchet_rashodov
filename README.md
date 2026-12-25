@@ -20,7 +20,6 @@ data_files      - схема базы (schema.sql), данные (demo_data.sql,
 pip install -r requirements.txt
 python init_db.py
 python app.py
-```
 
 Откройте http://127.0.0.1:5000
 
